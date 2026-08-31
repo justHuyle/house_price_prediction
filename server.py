@@ -1,0 +1,57 @@
+from flask import Flask, request, jsonify, render_template
+import joblib
+import pandas as pd
+
+app = Flask(__name__, static_folder='static', template_folder='templates')
+
+# Load Pipeline mô hình đã lưu (bao gồm Imputer + Scaler + RandomForest Regressor)
+model = joblib.load("house_price_pipeline.joblib")
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    try:
+        data = request.get_json()
+
+        # 17 đặc trưng đầu vào từ tập dữ liệu kc_house_data.csv
+        input_data = pd.DataFrame([{
+            "bedrooms": float(data.get("bedrooms", 3)),
+            "bathrooms": float(data.get("bathrooms", 2)),
+            "sqft_living": float(data.get("sqft_living", 1910)),
+            "sqft_lot": float(data.get("sqft_lot", 7618)),
+            "floors": float(data.get("floors", 1.5)),
+            "waterfront": int(data.get("waterfront", 0)),
+            "view": int(data.get("view", 0)),
+            "condition": int(data.get("condition", 3)),
+            "grade": int(data.get("grade", 7)),
+            "sqft_above": float(data.get("sqft_above", 1560)),
+            "sqft_basement": float(data.get("sqft_basement", 0)),
+            "yr_built": int(data.get("yr_built", 1975)),
+            "yr_renovated": int(data.get("yr_renovated", 0)),
+            "lat": float(data.get("lat", 47.5718)),
+            "long": float(data.get("long", -122.230)),
+            "sqft_living15": float(data.get("sqft_living15", 1840)),
+            "sqft_lot15": float(data.get("sqft_lot15", 7620))
+        }])
+
+        prediction = model.predict(input_data)[0]
+        predicted_price = max(0.0, round(float(prediction), 2))
+
+        # Tính giá trên mỗi sqft
+        sqft_living = float(data.get("sqft_living", 1))
+        price_per_sqft = round(predicted_price / sqft_living, 2) if sqft_living > 0 else 0
+
+        return jsonify({
+            "success": True,
+            "predicted_price": predicted_price,
+            "price_per_sqft": price_per_sqft
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 400
+
+if __name__ == "__main__":
+    # Host 0.0.0.0 để điện thoại cùng mạng Wi-Fi truy cập được
+    app.run(host="0.0.0.0", port=5000, debug=True)
