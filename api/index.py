@@ -44,11 +44,11 @@ def predict():
             "sqft_basement": float(data.get("sqft_basement", 0)),
             "yr_built": int(data.get("yr_built", 1975)),
             "yr_renovated": int(data.get("yr_renovated", 0)),
+            "zipcode": int(data.get("zipcode", 98178)),
             "lat": float(data.get("lat", 47.5718)),
             "long": float(data.get("long", -122.230)),
             "sqft_living15": float(data.get("sqft_living15", 1840)),
-            "sqft_lot15": float(data.get("sqft_lot15", 7620)),
-            "zipcode": int(data.get("zipcode", 98178))
+            "sqft_lot15": float(data.get("sqft_lot15", 7620))
         }])
 
         prediction = model.predict(input_data)[0]
