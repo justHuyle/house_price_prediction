@@ -34,7 +34,8 @@ def predict():
             "lat": float(data.get("lat", 47.5718)),
             "long": float(data.get("long", -122.230)),
             "sqft_living15": float(data.get("sqft_living15", 1840)),
-            "sqft_lot15": float(data.get("sqft_lot15", 7620))
+            "sqft_lot15": float(data.get("sqft_lot15", 7620)),
+            "zipcode": int(data.get("zipcode", 98178))
         }])
 
         prediction = model.predict(input_data)[0]
