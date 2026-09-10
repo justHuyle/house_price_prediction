@@ -5,7 +5,7 @@ import pandas as pd
 app = Flask(__name__, static_folder='static', template_folder='templates')
 
 # Load Pipeline mô hình đã lưu (bao gồm Imputer + Scaler + RandomForest Regressor)
-model = joblib.load("house_price_pipeline.joblib")
+model = joblib.load("artifacts_housing_final_model.joblib")
 
 @app.route("/")
 def index():

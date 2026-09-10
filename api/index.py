@@ -13,7 +13,7 @@ app = Flask(
 )
 
 # Load Pipeline mô hình đã lưu (bao gồm Imputer + Scaler + RandomForest Regressor)
-MODEL_PATH = os.path.join(BASE_DIR, 'house_price_pipeline.joblib')
+MODEL_PATH = os.path.join(BASE_DIR, 'artifacts_housing_final_model.joblib')
 model = joblib.load(MODEL_PATH)
 
 @app.route("/")
